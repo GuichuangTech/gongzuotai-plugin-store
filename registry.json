@@ -1,0 +1,54 @@
+{
+  "name": "桂创科技官方插件商店",
+  "version": "1.0.0",
+  "skills": [
+    {
+      "id": "weekly-report-pro",
+      "name": "企业周报与月报生成",
+      "version": "1.0.0",
+      "author": "桂创科技",
+      "license": "MIT",
+      "description": "将零散工作记录自动整理为高管可直接审阅的结构化周报与月报。",
+      "argumentHint": "[本周记录或文档路径]",
+      "capabilities": ["进度汇总", "风险提炼", "下周排期"],
+      "instructions": "读取用户提供的工作记录、项目进度或附件，按【核心成果与数据】【重点项目进展】【风险与需协调项】【下阶段计划】四段输出精炼专业的中文报告；如需交付 Word/PDF，调用文档工具生成并自查格式。"
+    },
+    {
+      "id": "ecommerce-copy-kit",
+      "name": "电商高转化卖点文案",
+      "version": "1.0.0",
+      "author": "桂创科技",
+      "license": "MIT",
+      "description": "根据商品参数自动产出高点击主图标题、详情页五段式卖点与 30 秒带货口播稿。",
+      "argumentHint": "[产品名称与核心参数]",
+      "capabilities": ["主图标题", "详情页大纲", "口播脚本"],
+      "instructions": "提炼产品核心差异化卖点与目标客群痛点，输出 5 条高点击主图短标题、详情页首屏到尾屏卖点框架、FAQ 话术以及一条可直接用于数字人口播的 30 秒短视频脚本。"
+    }
+  ],
+  "plugins": [
+    {
+      "slug": "guichuang-training-pack",
+      "name": "AI 培训演示全套插件包",
+      "version": "1.0.0",
+      "author": "桂创科技",
+      "license": "MIT",
+      "description": "包含课程大纲生成、现场案例提示词优化与课后总结交付，开箱即用。",
+      "capabilities": ["课程大纲", "案例提示词", "课后交付"],
+      "connectors": [],
+      "skills": [
+        {
+          "id": "training-outline",
+          "name": "AI 培训课程大纲设计",
+          "description": "按学员行业与时长快速生成分章节课程大纲与现场演示清单。",
+          "instructions": "明确目标行业、学员基础和总时长，按破冰演示、核心实操、商业变现与答疑输出完整课表与每节演示素材清单。"
+        },
+        {
+          "id": "prompt-polish-master",
+          "name": "商业设计提示词精修",
+          "description": "将口语化设计想法改写为可直接用于海报、Logo、电商图和视频工作流的专业提示词。",
+          "instructions": "提取用户的主体、风格、光影、构图与用途，输出高细节提示词并给出推荐画面比例与参数。"
+        }
+      ]
+    }
+  ]
+}
