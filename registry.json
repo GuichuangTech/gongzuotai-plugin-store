@@ -1,6 +1,6 @@
 {
   "name": "桂创科技官方插件商店",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "skills": [
     {
       "id": "weekly-report-pro",
@@ -159,6 +159,48 @@
       "instructions": "先确定目标语言、时间轴和字幕格式。优先使用用户提供的带时间戳转写结果。如果已接入且支持当前素材的转写服务，可先获取真实时间戳。按句断行并检查时间单调、无重叠，标注听不清的内容。没有可核实的时间轴时不要猜测。",
       "version": "1.0.0",
       "author": "桂创科技"
+    },
+    {
+      "id": "comfyui-workflow-preflight",
+      "name": "ComfyUI 工作流验收",
+      "version": "1.0.0",
+      "author": "桂创科技",
+      "description": "用真实节点定义对工作流做静态检查，定位缺失节点、必填参数、连线和已列出的模型选项问题。",
+      "argumentHint": "[ComfyUI API 格式工作流 JSON]",
+      "capabilities": [
+        "节点与参数检查",
+        "连线与输出检查",
+        "不提交生成队列"
+      ],
+      "instructions": "先确认本机已连通 ComfyUI 且提供 comfy_validate_workflow 工具，再读入用户提供的 API 格式工作流 JSON。图形界面格式应要求重新导出 API 格式。调用 comfy_validate_workflow；逐项报告节点编号、参数、连线、可选项和输出节点。补充人工确认实际保存节点与目标文件格式。静态结果不可当成成片证明。用户仅要求验收时，禁止调用 comfy_run_workflow 或其他会提交生成任务的工具。若当前版本未提供验收工具，明确提示需更新工作台。"
+    },
+    {
+      "id": "video-delivery-qc",
+      "name": "视频成片质检",
+      "version": "1.0.0",
+      "author": "桂创科技",
+      "description": "用 FFmpeg 检查视频容器、尺寸、帧率、黑场、静音和字幕时间轴，并按时间点列出问题。",
+      "argumentHint": "[成片路径] [可选 SRT/VTT 字幕路径]",
+      "capabilities": [
+        "黑场与静音检测",
+        "分辨率及帧率核对",
+        "字幕时间轴复核"
+      ],
+      "instructions": "先确认素材和交付规格。对任务中的视频及可选 SRT/VTT 调用 inspect_video_quality，核对容器、分辨率、帧率和音轨。用秒数列出黑场与静音段，并标出字幕重叠、无效和超时长。将创作设计中明确要求保留的黑场或静音标为待人工确认。工具最多检测前120秒，超出时明确标注尚未扫描的范围。烧录字幕的文字与位置需抽帧另查。仅质检时不改写原视频，也不调用生成或转写模型。若当前版本未提供质检工具，明确提示需更新工作台。"
+    },
+    {
+      "id": "local-video-finish",
+      "name": "已有素材一键成片",
+      "version": "1.0.0",
+      "author": "桂创科技",
+      "description": "把已有镜头、图片、配音和字幕合成为 MP4，并返回 FFmpeg 质检结果。",
+      "argumentHint": "[按顺序给出素材] [片段时长] [画幅] [可选字幕和音轨]",
+      "capabilities": [
+        "按时间线剪辑",
+        "合成配音和字幕",
+        "MP4 导出与质检"
+      ],
+      "instructions": "先确认素材顺序、每段起点和时长、成片分辨率与帧率。只使用任务目录中的现有素材和授权的音轨。调用 finish_video，把已知片段、音轨和最终时间线的字幕合成一个新 MP4；已有字幕只按提供的时间轴压制。用返回的质检数据确认实际尺寸、时长、音轨、黑场、静音及字幕问题。如果只完成部分扫描或质检失败，明确注明。不得覆盖原件；没有足够参考素材时说明缺项，不调用生成、识别或转写模型。缺少工具时提示更新工作台。"
     }
   ],
   "plugins": [
@@ -297,6 +339,19 @@
         "timestamped-subtitles",
         "verified-delivery"
       ]
+    },
+    {
+      "slug": "local-video-pipeline",
+      "name": "本地视频成片流水线",
+      "version": "1.0.0",
+      "author": "桂创科技",
+      "description": "用内置 FFmpeg 将现有素材剪辑、混音、压字幕、输出 MP4 并质检。可选的 ComfyUI 技能只检查已有工作流。",
+      "connectors": [],
+      "skills": [
+        "local-video-finish",
+        "video-delivery-qc",
+        "comfyui-workflow-preflight"
+      ]
     }
   ],
   "connectors": [
@@ -304,6 +359,7 @@
     "huggingface-mcp",
     "chrome",
     "comfyui",
-    "aliyun-openapi-mcp"
+    "aliyun-openapi-mcp",
+    "context7-mcp"
   ]
 }
