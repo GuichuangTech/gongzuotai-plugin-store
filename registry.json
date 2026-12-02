@@ -1,6 +1,6 @@
 {
   "name": "桂创科技官方插件商店",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "skills": [
     {
       "id": "weekly-report-pro",
@@ -303,6 +303,7 @@
     "github-mcp",
     "huggingface-mcp",
     "chrome",
-    "comfyui"
+    "comfyui",
+    "aliyun-openapi-mcp"
   ]
 }
